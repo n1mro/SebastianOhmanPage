@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n share %}
+{% block title %}{{ course.title }} – {% trans "My learning site" %}{% endblock %}
+{% block description %}{{ course.summary }}{% endblock %}
+{% block share %}{% share_meta title=course.title description=course.summary languages=languages content_lang=course.lang %}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'courses:list' %}">← {% trans "All courses" %}</a></p>
+  {% if not translated %}{% include "partials/_notice.html" with doc=course %}{% endif %}
+  <div lang="{{ course.lang }}" class="prose">
+    <h1>{{ course.title }}</h1>
+    {{ body_html }}
+  </div>
+  <h2>{% trans "Lessons" %}</h2>
+  {% if lessons %}
+    <ol class="lessons">
+      {% for doc, lesson_translated in lessons %}
+        <li>
+          <a href="{% url 'courses:lesson' course=course.slug lesson=doc.slug %}"{% if not lesson_translated %} lang="{{ doc.lang }}" hreflang="{{ doc.lang }}"{% endif %}>{{ doc.title }}</a>
+          {% if not lesson_translated %}{% get_language_info for doc.lang as info %}<span class="badge">{% blocktrans with name=info.name_local %}Only available in {{ name }}{% endblocktrans %}</span>{% endif %}
+          <br><span class="meta" lang="{{ doc.lang }}">{{ doc.summary }}</span>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p>{% trans "No lessons yet." %}</p>
+  {% endif %}
+{% endblock %}

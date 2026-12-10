@@ -1,0 +1,11 @@
+items:
+  - id: django-deep-dive
+    status: nu
+    title: {sv: Fördjupa Django, en: Deepen Django}
+  - id: htmx
+    status: näst
+    title: {sv: HTMX, en: HTMX}
+  - id: rust
+    status: senare
+    title: {sv: Rust, en: Rust}
+

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n share %}
+{% block title %}{{ tag }} – {% trans "Articles" %}{% endblock %}
+{% block share %}{% share_meta title=tag %}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'articles:list' %}">← {% trans "All articles" %}</a></p>
+  <h1>{% blocktrans %}Articles tagged “{{ tag }}”{% endblocktrans %}</h1>
+  <ul class="entries">{% for doc, translated in entries %}{% include "articles/_entry.html" %}{% endfor %}</ul>
+{% endblock %}

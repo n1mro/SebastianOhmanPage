@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n share %}
+{% block title %}{% trans "Articles" %} – {% trans "My learning site" %}{% endblock %}
+{% block head %}<link rel="alternate" type="application/rss+xml" title="{% trans 'Articles' %}" href="{% url 'articles:feed' %}">{% endblock %}
+{% block share %}{% trans "Articles" as share_title %}{% share_meta title=share_title %}{% endblock %}
+{% block content %}
+  <h1>{% trans "Articles" %}</h1>
+  {% if tags %}
+    <nav aria-label="{% trans 'Tags' %}"><ul class="tags">
+      {% for tag, count in tags %}<li><a href="{% url 'articles:tag' tag=tag %}">{{ tag }} ({{ count }})</a></li>{% endfor %}
+    </ul></nav>
+  {% endif %}
+  <p><a href="{% url 'articles:feed' %}">{% trans "RSS feed" %}</a></p>
+  {% if entries %}
+    <ul class="entries">{% for doc, translated in entries %}{% include "articles/_entry.html" %}{% endfor %}</ul>
+  {% else %}
+    <p>{% trans "No articles yet." %}</p>
+  {% endif %}
+{% endblock %}

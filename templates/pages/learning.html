@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n share %}
+{% block title %}{% trans "Learning journey" %} – {% trans "My learning site" %}{% endblock %}
+{% block share %}{% trans "Learning journey" as share_title %}{% share_meta title=share_title %}{% endblock %}
+{% block content %}
+  <h1>{% trans "Learning journey" %}</h1>
+  {% for status, titles in sections %}
+    <section aria-labelledby="status-{{ forloop.counter }}">
+      <h2 id="status-{{ forloop.counter }}">{% if status == "nu" %}{% trans "Learning now" %}{% elif status == "näst" %}{% trans "Up next" %}{% else %}{% trans "Want to learn later" %}{% endif %}</h2>
+      {% if titles %}
+        <ul>{% for title in titles %}<li>{{ title }}</li>{% endfor %}</ul>
+      {% else %}
+        <p>{% trans "Nothing here right now." %}</p>
+      {% endif %}
+    </section>
+  {% endfor %}
+{% endblock %}

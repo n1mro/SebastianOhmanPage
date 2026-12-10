@@ -1,0 +1,11 @@
+# Example data. status is one of: nu (learning now), näst (up next), senare (later).
+items:
+  - id: django-deep-dive
+    status: nu
+    title: {sv: Fördjupa mig i Django, en: Go deeper into Django}
+  - id: testing
+    status: näst
+    title: {sv: Testning med pytest, en: Testing with pytest}
+  - id: postgres
+    status: senare
+    title: {sv: PostgreSQL, en: PostgreSQL}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n share %}
+{% block title %}{% trans "Courses" %} – {% trans "My learning site" %}{% endblock %}
+{% block share %}{% trans "Courses" as share_title %}{% share_meta title=share_title %}{% endblock %}
+{% block content %}
+  <h1>{% trans "Courses" %}</h1>
+  {% if entries %}
+    <ul class="entries">
+      {% for doc, translated in entries %}
+        <li class="entry">
+          <h2><a href="{% url 'courses:detail' slug=doc.slug %}"{% if not translated %} lang="{{ doc.lang }}" hreflang="{{ doc.lang }}"{% endif %}>{{ doc.title }}</a></h2>
+          {% if not translated %}{% get_language_info for doc.lang as info %}<p class="meta"><span class="badge">{% blocktrans with name=info.name_local %}Only available in {{ name }}{% endblocktrans %}</span></p>{% endif %}
+          <p lang="{{ doc.lang }}">{{ doc.summary }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>{% trans "No courses yet." %}</p>
+  {% endif %}
+{% endblock %}

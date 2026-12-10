@@ -1,0 +1,10 @@
+groups:
+  - id: backend
+    title: {sv: Backend, en: Backend}
+    skills:
+      - name: Django
+        level: 3
+        articles: [first-article]
+      - name: Python
+        level: 4
+

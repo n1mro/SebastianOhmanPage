@@ -1,0 +1,17 @@
+# Example data. Replace with your own skills.
+# level is 1-5. articles (optional) are slugs of articles in content/articles/.
+groups:
+  - id: backend
+    title: {sv: Backend, en: Backend}
+    skills:
+      - name: Python
+        level: 3
+        articles: [getting-started-with-uv]
+      - name: Django
+        level: 2
+        articles: [django-urls-and-views]
+  - id: tools
+    title: {sv: Verktyg, en: Tools}
+    skills:
+      - name: Git
+        level: 2

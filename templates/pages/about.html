@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n share %}
+{% block title %}{{ page.title }} – {% trans "My learning site" %}{% endblock %}
+{% block description %}{{ page.summary }}{% endblock %}
+{% block share %}{% share_meta title=page.title description=page.summary languages=languages content_lang=page.lang %}{% endblock %}
+{% block content %}
+  {% if not translated %}{% include "partials/_notice.html" with doc=page %}{% endif %}
+  <div lang="{{ page.lang }}" class="prose">
+    <h1>{{ page.title }}</h1>
+    {{ body_html }}
+  </div>
+{% endblock %}

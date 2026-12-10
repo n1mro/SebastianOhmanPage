@@ -1,0 +1,228 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: myownpage\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 15:03+0100\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\apps\articles\urls.py:9
+msgid "articles/"
+msgstr "artiklar/"
+
+#: .\apps\articles\urls.py:10
+msgid "articles/feed.xml"
+msgstr "artiklar/feed.xml"
+
+#: .\apps\articles\urls.py:11
+msgid "articles/tag/<str:tag>/"
+msgstr "artiklar/tagg/<str:tag>/"
+
+#: .\apps\articles\urls.py:12
+msgid "articles/<slug:slug>/"
+msgstr "artiklar/<slug:slug>/"
+
+#: .\apps\articles\urls.py:14
+msgid "articles/<slug:slug>/<path:filename>"
+msgstr "artiklar/<slug:slug>/<path:filename>"
+
+#: .\apps\articles\views.py:100 .\apps\core\templatetags\share.py:34
+#: .\apps\core\templatetags\share.py:49 .\templates\404.html:3
+#: .\templates\articles\detail.html:3 .\templates\articles\list.html:3
+#: .\templates\base.html:6 .\templates\base.html:16 .\templates\base.html:45
+#: .\templates\courses\detail.html:3 .\templates\courses\list.html:3
+#: .\templates\pages\about.html:3 .\templates\pages\learning.html:3
+#: .\templates\pages\skills.html:3
+msgid "My learning site"
+msgstr "Min lärosajt"
+
+#: .\apps\articles\views.py:104 .\apps\core\templatetags\share.py:35
+#: .\templates\base.html:7
+msgid "A personal site with articles and open courses."
+msgstr "En personlig sajt med artiklar och öppna kurser."
+
+#: .\apps\courses\urls.py:9
+msgid "courses/"
+msgstr "kurser/"
+
+#: .\apps\courses\urls.py:10
+msgid "courses/<slug:slug>/"
+msgstr "kurser/<slug:slug>/"
+
+#: .\apps\courses\urls.py:11
+msgid "courses/<slug:course>/<slug:lesson>/"
+msgstr "kurser/<slug:course>/<slug:lesson>/"
+
+#: .\apps\pages\urls.py:9
+msgid "about/"
+msgstr "om-mig/"
+
+#: .\apps\pages\urls.py:10
+msgid "skills/"
+msgstr "kunskaper/"
+
+#: .\apps\pages\urls.py:11
+msgid "learning/"
+msgstr "larresa/"
+
+#: .\templates\404.html:3 .\templates\404.html:6
+msgid "Page not found"
+msgstr "Sidan hittades inte"
+
+#: .\templates\404.html:7
+msgid "The page you are looking for does not exist, or it has moved."
+msgstr "Sidan du letar efter finns inte, eller så har den flyttats."
+
+#: .\templates\404.html:8
+msgid "Go to the home page"
+msgstr "Till startsidan"
+
+#: .\templates\articles\_entry.html:5 .\templates\articles\detail.html:10
+#: .\templates\courses\detail.html:19 .\templates\courses\list.html:12
+#: .\templates\partials\_notice.html:1
+#, python-format
+msgid "Only available in %(name)s"
+msgstr "Endast tillgänglig på %(name)s"
+
+#: .\templates\articles\detail.html:7 .\templates\articles\tag.html:6
+#: .\templates\core\home.html:23
+msgid "All articles"
+msgstr "Alla artiklar"
+
+#: .\templates\articles\list.html:3 .\templates\articles\list.html:4
+#: .\templates\articles\list.html:5 .\templates\articles\list.html:7
+#: .\templates\articles\tag.html:3 .\templates\base.html:23
+msgid "Articles"
+msgstr "Artiklar"
+
+#: .\templates\articles\list.html:9
+msgid "Tags"
+msgstr "Taggar"
+
+#: .\templates\articles\list.html:13 .\templates\base.html:49
+msgid "RSS feed"
+msgstr "RSS-flöde"
+
+#: .\templates\articles\list.html:17
+msgid "No articles yet."
+msgstr "Inga artiklar än."
+
+#: .\templates\articles\tag.html:7
+#, python-format
+msgid "Articles tagged “%(tag)s”"
+msgstr "Artiklar med taggen ”%(tag)s”"
+
+#: .\templates\base.html:14
+msgid "Skip to content"
+msgstr "Hoppa till innehållet"
+
+#: .\templates\base.html:18
+msgid "Main"
+msgstr "Huvudmeny"
+
+#: .\templates\base.html:20 .\templates\base.html:48
+msgid "About me"
+msgstr "Om mig"
+
+#: .\templates\base.html:21 .\templates\pages\skills.html:3
+#: .\templates\pages\skills.html:4 .\templates\pages\skills.html:6
+msgid "Skills"
+msgstr "Kunskaper"
+
+#: .\templates\base.html:22 .\templates\core\home.html:16
+#: .\templates\pages\learning.html:3 .\templates\pages\learning.html:4
+#: .\templates\pages\learning.html:6
+msgid "Learning journey"
+msgstr "Lärresa"
+
+#: .\templates\base.html:24 .\templates\courses\list.html:3
+#: .\templates\courses\list.html:4 .\templates\courses\list.html:6
+msgid "Courses"
+msgstr "Kurser"
+
+#: .\templates\base.html:28
+msgid "Language"
+msgstr "Språk"
+
+#: .\templates\base.html:46
+msgid "Footer"
+msgstr "Sidfot"
+
+#: .\templates\core\home.html:5
+msgid "Welcome"
+msgstr "Välkommen"
+
+#: .\templates\core\home.html:8
+msgid "Read articles"
+msgstr "Läs artiklar"
+
+#: .\templates\core\home.html:9
+msgid "Explore courses"
+msgstr "Utforska kurser"
+
+#: .\templates\core\home.html:14 .\templates\pages\learning.html:9
+msgid "Learning now"
+msgstr "Lär mig nu"
+
+#: .\templates\core\home.html:21
+msgid "Latest articles"
+msgstr "Senaste artiklarna"
+
+#: .\templates\courses\detail.html:7
+msgid "All courses"
+msgstr "Alla kurser"
+
+#: .\templates\courses\detail.html:13
+msgid "Lessons"
+msgstr "Lektioner"
+
+#: .\templates\courses\detail.html:25
+msgid "No lessons yet."
+msgstr "Inga lektioner än."
+
+#: .\templates\courses\lesson.html:10
+#, python-format
+msgid "Lesson %(number)s of %(total)s"
+msgstr "Lektion %(number)s av %(total)s"
+
+#: .\templates\courses\lesson.html:16
+msgid "Related articles"
+msgstr "Relaterade artiklar"
+
+#: .\templates\courses\lesson.html:20
+msgid "Lesson navigation"
+msgstr "Lektionsnavigering"
+
+#: .\templates\courses\list.html:18
+msgid "No courses yet."
+msgstr "Inga kurser än."
+
+#: .\templates\pages\learning.html:9
+msgid "Up next"
+msgstr "Näst på tur"
+
+#: .\templates\pages\learning.html:9
+msgid "Want to learn later"
+msgstr "Vill lära mig senare"
+
+#: .\templates\pages\learning.html:13
+msgid "Nothing here right now."
+msgstr "Inget här just nu."
+
+#: .\templates\pages\skills.html:14
+#, python-format
+msgid "Level %(level)s of %(max)s"
+msgstr "Nivå %(level)s av %(max)s"
+
+#: .\templates\pages\skills.html:23
+msgid "No skills listed yet."
+msgstr "Inga kunskaper listade än."
+
+#~ msgid "More about me"
+#~ msgstr "Mer om mig"
+
+#~ msgid "This site is under construction."
+#~ msgstr "Sajten är under uppbyggnad."

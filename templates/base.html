@@ -1,0 +1,55 @@
+{% load i18n static lang share %}{% get_current_language as LANGUAGE_CODE %}{% get_available_languages as LANGUAGES %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% trans "My learning site" %}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{% trans "A personal site with articles and open courses." %}{% endblock %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pygments.css' %}">
+  {% block share %}{% share_meta %}{% endblock %}
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">{% trans "Skip to content" %}</a>
+  <header class="site-header">
+    <a class="brand" href="{% url 'core:home' %}">{% trans "My learning site" %}</a>
+    {% with ns=request.resolver_match.namespace name=request.resolver_match.url_name %}
+    <nav aria-label="{% trans 'Main' %}" class="main-nav">
+      <ul>
+        <li><a href="{% url 'pages:about' %}"{% if ns == "pages" and name == "about" %} aria-current="page"{% endif %}>{% trans "About me" %}</a></li>
+        <li><a href="{% url 'pages:skills' %}"{% if ns == "pages" and name == "skills" %} aria-current="page"{% endif %}>{% trans "Skills" %}</a></li>
+        <li><a href="{% url 'pages:learning' %}"{% if ns == "pages" and name == "learning" %} aria-current="page"{% endif %}>{% trans "Learning journey" %}</a></li>
+        <li><a href="{% url 'articles:list' %}"{% if ns == "articles" %} aria-current="page"{% endif %}>{% trans "Articles" %}</a></li>
+        <li><a href="{% url 'courses:list' %}"{% if ns == "courses" %} aria-current="page"{% endif %}>{% trans "Courses" %}</a></li>
+      </ul>
+    </nav>
+    {% endwith %}
+    <nav aria-label="{% trans 'Language' %}" class="lang-switch">
+      <ul>
+        {% for code, name in LANGUAGES %}{% get_language_info for code as info %}
+          <li>
+            {% if code == LANGUAGE_CODE %}
+              <span aria-current="true">{{ info.name_local|capfirst }}</span>
+            {% else %}
+              <a href="{% url_in_language code %}" hreflang="{{ code }}" lang="{{ code }}">{{ info.name_local|capfirst }}</a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>© {% now "Y" %} {% trans "My learning site" %}</p>
+      <nav aria-label="{% trans 'Footer' %}">
+        <ul>
+          <li><a href="{% url 'pages:about' %}">{% trans "About me" %}</a></li>
+          <li><a href="{% url 'articles:feed' %}">{% trans "RSS feed" %}</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

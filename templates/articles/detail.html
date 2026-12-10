@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n share %}
+{% block title %}{{ article.title }} – {% trans "My learning site" %}{% endblock %}
+{% block description %}{{ article.summary }}{% endblock %}
+{% block share %}{% share_meta title=article.title description=article.summary kind="article" languages=languages content_lang=article.lang published=article.date %}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'articles:list' %}">← {% trans "All articles" %}</a></p>
+  {% if not translated %}
+    {% get_language_info for article.lang as info %}
+    <p class="notice" role="note">{% blocktrans with name=info.name_local %}Only available in {{ name }}{% endblocktrans %}</p>
+  {% endif %}
+  <article lang="{{ article.lang }}" class="prose">
+    <h1>{{ article.title }}</h1>
+    <p class="meta"><time datetime="{{ article.date|date:'Y-m-d' }}">{{ article.date|date:"j F Y" }}</time></p>
+    {% if article.tags %}<ul class="tags">{% for t in article.tags %}<li><a href="{% url 'articles:tag' tag=t %}">{{ t }}</a></li>{% endfor %}</ul>{% endif %}
+    {{ body_html }}
+  </article>
+{% endblock %}

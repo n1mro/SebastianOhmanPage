@@ -1,0 +1,8 @@
+{% load i18n %}
+<li class="entry">
+  <h2><a href="{% url 'articles:detail' slug=doc.slug %}"{% if not translated %} lang="{{ doc.lang }}" hreflang="{{ doc.lang }}"{% endif %}>{{ doc.title }}</a></h2>
+  <p class="meta"><time datetime="{{ doc.date|date:'Y-m-d' }}">{{ doc.date|date:"j F Y" }}</time>
+  {% if not translated %}· <span class="badge">{% get_language_info for doc.lang as info %}{% blocktrans with name=info.name_local %}Only available in {{ name }}{% endblocktrans %}</span>{% endif %}</p>
+  <p lang="{{ doc.lang }}">{{ doc.summary }}</p>
+  {% if doc.tags %}<ul class="tags">{% for t in doc.tags %}<li><a href="{% url 'articles:tag' tag=t %}">{{ t }}</a></li>{% endfor %}</ul>{% endif %}
+</li>

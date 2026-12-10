@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n share %}
+{% block title %}{% trans "Skills" %} – {% trans "My learning site" %}{% endblock %}
+{% block share %}{% trans "Skills" as share_title %}{% share_meta title=share_title %}{% endblock %}
+{% block content %}
+  <h1>{% trans "Skills" %}</h1>
+  {% for group in groups %}
+    <section aria-labelledby="group-{{ group.id }}">
+      <h2 id="group-{{ group.id }}">{{ group.title }}</h2>
+      <ul class="skills">
+        {% for skill in group.skills %}
+          <li>
+            <strong>{{ skill.name }}</strong>
+            <span class="level"><span aria-hidden="true">{{ skill.dots }}</span><span class="visually-hidden">{% blocktrans with level=skill.level max=skill.max %}Level {{ level }} of {{ max }}{% endblocktrans %}</span></span>
+            {% if skill.articles %}
+              <ul class="related">{% for article in skill.articles %}<li><a href="{% url 'articles:detail' slug=article.slug %}" lang="{{ article.lang }}">{{ article.title }}</a></li>{% endfor %}</ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% empty %}
+    <p>{% trans "No skills listed yet." %}</p>
+  {% endfor %}
+{% endblock %}

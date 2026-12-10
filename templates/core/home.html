@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+  <section class="hero">
+    <h1>{% trans "Welcome" %}</h1>
+    {% if intro %}<p class="lead">{{ intro }}</p>{% endif %}
+    <div class="actions">
+      <a class="button" href="{% url 'articles:list' %}">{% trans "Read articles" %}</a>
+      <a class="button secondary" href="{% url 'courses:list' %}">{% trans "Explore courses" %}</a>
+    </div>
+  </section>
+  {% if learning_now %}
+    <section aria-labelledby="learning-now">
+      <h2 id="learning-now">{% trans "Learning now" %}</h2>
+      <ul>{% for title in learning_now %}<li>{{ title }}</li>{% endfor %}</ul>
+      <p><a href="{% url 'pages:learning' %}">{% trans "Learning journey" %}</a></p>
+    </section>
+  {% endif %}
+  {% if entries %}
+    <section aria-labelledby="latest">
+      <h2 id="latest">{% trans "Latest articles" %}</h2>
+      <ul class="entries">{% for doc, translated in entries %}{% include "articles/_entry.html" %}{% endfor %}</ul>
+      <p><a href="{% url 'articles:list' %}">{% trans "All articles" %}</a></p>
+    </section>
+  {% endif %}
+{% endblock %}

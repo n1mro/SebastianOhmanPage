@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n share %}
+{% block title %}{{ lesson.title }} – {{ course.title }}{% endblock %}
+{% block description %}{{ lesson.summary }}{% endblock %}
+{% block share %}{% share_meta title=lesson.title description=lesson.summary kind="article" languages=languages content_lang=lesson.lang published=lesson.date %}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'courses:detail' slug=course.slug %}">← {{ course.title }}</a></p>
+  {% if not translated %}{% include "partials/_notice.html" with doc=lesson %}{% endif %}
+  <article lang="{{ lesson.lang }}" class="prose">
+    <p class="meta">{% blocktrans %}Lesson {{ number }} of {{ total }}{% endblocktrans %}</p>
+    <h1>{{ lesson.title }}</h1>
+    {{ body_html }}
+  </article>
+  {% if articles %}
+    <section aria-labelledby="related">
+      <h2 id="related">{% trans "Related articles" %}</h2>
+      <ul>{% for article in articles %}<li><a href="{% url 'articles:detail' slug=article.slug %}" lang="{{ article.lang }}">{{ article.title }}</a></li>{% endfor %}</ul>
+    </section>
+  {% endif %}
+  <nav aria-label="{% trans 'Lesson navigation' %}" class="pager">
+    {% if previous %}<a rel="prev" href="{% url 'courses:lesson' course=course.slug lesson=previous.slug %}">← {{ previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a rel="next" href="{% url 'courses:lesson' course=course.slug lesson=next.slug %}">{{ next.title }} →</a>{% endif %}
+  </nav>
+{% endblock %}

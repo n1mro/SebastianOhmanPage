@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Page not found" %} – {% trans "My learning site" %}{% endblock %}
+{% block share %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+  <h1>{% trans "Page not found" %}</h1>
+  <p>{% trans "The page you are looking for does not exist, or it has moved." %}</p>
+  <p><a href="{% url 'core:home' %}">{% trans "Go to the home page" %}</a></p>
+{% endblock %}

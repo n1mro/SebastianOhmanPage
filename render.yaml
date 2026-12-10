@@ -1,0 +1,15 @@
+# Render Blueprint: a web service built from the Dockerfile.
+# Choose the instance plan in the Render dashboard and check current prices there.
+services:
+  - type: web
+    name: my-own-page
+    runtime: docker
+    region: frankfurt # EU
+    branch: main
+    autoDeployTrigger: checksPass # deploy only after the GitHub Actions checks pass
+    healthCheckPath: /healthz/
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_HSTS_SECONDS
+        value: "0" # raise once https works, e.g. 31536000
