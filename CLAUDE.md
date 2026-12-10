@@ -10,8 +10,10 @@ Fas 0–1. Uppdatera den här raden när en fas är klar.
 Koden för fas 1 är byggd och testad: laddare, artiklar, kurser, om mig, kunskaper, lärresa, RSS,
 sitemap, delningsmetadata, felsidor, Dockerfile, `render.yaml` och CI. Det som återstår:
 - Eget innehåll. Allt i `content/` är exempeltext (märkt "exempel") som ska bytas ut.
-- Koppla Render. Koden finns på GitHub (`n1mro/SebastianOhmanPage`) och CI kör på push till `main` och på pull requests.
-  Deployen är skriven men aldrig körd.
+
+Sajten är deployad på Render: <https://sebastianohmanpage.onrender.com>. Koden finns på GitHub
+(`n1mro/SebastianOhmanPage`) och CI kör på push till `main` och på pull requests. HSTS är fortfarande avstängt
+(`DJANGO_HSTS_SECONDS`).
 
 Ingår INTE ännu, bygg inte utan att jag ber om det:
 - konton, inloggning, sparade framsteg, quiz (fas 2)
