@@ -8,12 +8,19 @@ Byggd i Django. Innehållet är Markdown-filer i `content/`.
 Fas 0–1. Uppdatera den här raden när en fas är klar.
 
 Koden för fas 1 är byggd och testad: laddare, artiklar, kurser, om mig, kunskaper, lärresa, RSS,
-sitemap, delningsmetadata, felsidor, Dockerfile, `render.yaml` och CI. Det som återstår:
+sitemap, delningsmetadata, felsidor, Dockerfile och CI. Det som återstår:
 - Eget innehåll. Allt i `content/` är exempeltext (märkt "exempel") som ska bytas ut.
 
 Sajten är deployad på Render: <https://sebastianohmanpage.onrender.com>. Koden finns på GitHub
-(`n1mro/SebastianOhmanPage`) och CI kör på push till `main` och på pull requests. HSTS är fortfarande avstängt
-(`DJANGO_HSTS_SECONDS`).
+(`n1mro/SebastianOhmanPage`) och CI kör på push till `main` och på pull requests. HSTS är påslaget med en kort tid
+(`DJANGO_HSTS_SECONDS=3600`, satt i Render).
+
+Render-tjänsten är skapad för hand (Web Service, inte Blueprint, som krävde betaluppgifter), så inställningarna
+finns bara i Renders gränssnitt. De ska vara:
+- Docker, gren `main`, region Frankfurt
+- Auto-Deploy: After CI Checks Pass
+- Health Check Path: `/healthz/`
+- Miljövariabler: `DJANGO_SECRET_KEY` (genererad i Render) och `DJANGO_HSTS_SECONDS`
 
 Ingår INTE ännu, bygg inte utan att jag ber om det:
 - konton, inloggning, sparade framsteg, quiz (fas 2)
@@ -67,7 +74,7 @@ apps/articles/     artiklar, taggar, RSS
 apps/courses/      kurser och lektioner
 content/           allt innehåll (Markdown och YAML)
 templates/  static/  locale/  tests/
-Dockerfile  render.yaml  .github/workflows/ci.yml
+Dockerfile  .github/workflows/ci.yml
 ```
 
 - `apps/core/` har också sitemap, robots.txt, hälsokontroll (`/healthz/`) och mall-taggarna `share_meta` och `url_in_language`.
